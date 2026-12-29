@@ -1,7 +1,6 @@
 import os
 import geopandas as gpd
 import matplotlib.pyplot as plt
-from shapely.geometry import box
 
 # Place these 3 ZIP files in the same folder as this script (downloaded via your browser)
 FILES = {
@@ -25,14 +24,15 @@ world = gpd.read_file(FILES["countries"])
 rivers = gpd.read_file(FILES["rivers"])
 lakes = gpd.read_file(FILES["lakes"])
 
-# 2. Define India bounding box (lon_min, lat_min, lon_max, lat_max)
-MIN_LON, MIN_LAT, MAX_LON, MAX_LAT = 67.5, 6.0, 98.0, 37.5
-bbox = gpd.GeoDataFrame(geometry=[box(MIN_LON, MIN_LAT, MAX_LON, MAX_LAT)], crs="EPSG:4326")
+# 2. Select India by political borders
+india = world[world["ADMIN"] == "India"]
 
-print("Clipping layers to India's bounding box...")
-world_clip = gpd.clip(world, bbox)
-rivers_clip = gpd.clip(rivers, bbox)
-lakes_clip = gpd.clip(lakes, bbox)
+print("Clipping rivers and lakes to India's political borders...")
+world_clip = india
+rivers_clip = gpd.clip(rivers, india)
+lakes_clip = gpd.clip(lakes, india)
+
+min_lon, min_lat, max_lon, max_lat = india.total_bounds
 
 if "scalerank" in rivers_clip.columns:
     rivers_clip = rivers_clip[rivers_clip["scalerank"] <= 8]
@@ -43,8 +43,8 @@ def render_layer(filename: str, bg_color: str, land_color: str, border_color: st
     fig = plt.figure(figsize=(24, 24), dpi=100)  # 2400 x 2400 pixels
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_facecolor(bg_color)
-    ax.set_xlim(MIN_LON, MAX_LON)
-    ax.set_ylim(MIN_LAT, MAX_LAT)
+    ax.set_xlim(min_lon, max_lon)
+    ax.set_ylim(min_lat, max_lat)
     ax.axis("off")
 
     world_clip.plot(ax=ax, color=land_color, edgecolor=border_color, linewidth=1.2)
