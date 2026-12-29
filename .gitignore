@@ -2,6 +2,7 @@
 *.bk
 *.env
 *.json
+*.mp4
 .cache
 __pycache__/
 contributors.txt
