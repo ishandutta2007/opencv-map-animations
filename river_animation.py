@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+from tqdm import tqdm
 
 
 def ease_in_out_cubic(t: float) -> float:
@@ -161,11 +162,11 @@ def main():
     writer = cv2.VideoWriter(OUTPUT_FILE, fourcc, FPS, (OUT_W, OUT_H))
 
     # Camera keyframe start & end states (panning down the river while zooming in)
-    start_cam = (CANVAS_W * 0.5, CANVAS_H * 0.28, 0.85)  # (x, y, zoom)
-    end_cam   = (CANVAS_W * 0.52, CANVAS_H * 0.72, 1.45)
+    start_cam = (CANVAS_W * 0.5, CANVAS_H * 0.28, 0.35)  # (x, y, zoom)
+    end_cam   = (CANVAS_W * 0.52, CANVAS_H * 0.72, 0.35)
 
     print(f"Rendering {TOTAL_FRAMES} frames to {OUTPUT_FILE}...")
-    for frame_idx in range(TOTAL_FRAMES):
+    for frame_idx in tqdm(range(TOTAL_FRAMES), desc="Rendering", unit="frame"):
         progress = frame_idx / (TOTAL_FRAMES - 1)
         eased_t = ease_in_out_cubic(progress)
 
@@ -183,9 +184,6 @@ def main():
         final_frame = render_camera(animated_map, cam_x, cam_y, zoom, OUT_W, OUT_H)
 
         writer.write(final_frame)
-
-        if (frame_idx + 1) % 30 == 0:
-            print(f"Rendered {frame_idx + 1}/{TOTAL_FRAMES} frames")
 
     writer.release()
     print("Done!")
