@@ -123,7 +123,8 @@ def render_camera(
     return cv2.warpAffine(
         canvas, M, (out_w, out_h),
         flags=cv2.INTER_CUBIC,
-        borderMode=cv2.BORDER_REFLECT_101
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=(0, 0, 0)
     )
 
 
