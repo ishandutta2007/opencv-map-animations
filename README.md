@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/OpenCV-4.11-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/>
   <img src="https://img.shields.io/badge/GeoPandas-1.2-139C5A?style=flat-square" alt="GeoPandas"/>
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
 </p>
 
 **Create cinematic Python map animations, flowing river water effects, and smooth OpenCV camera pan/zoom videos from Natural Earth vector data.**
@@ -125,6 +126,16 @@ This loads `map.png` (or falls back to a blank `1920×1080` canvas if `map.png` 
 - **River Flow Direction**: Modify `flow_dist` in `river_animation.py` (currently `(grid_x + grid_y) * 0.7` for NW → SE flow).
 - **Camera Path & Output**: Edit `start_cam`, `end_cam`, `OUT_W`, `OUT_H`, `FPS`, and `DURATION_SEC` in `river_animation.py`.
 - **Synthetic Mode**: Uncomment `create_synthetic_map(CANVAS_W, CANVAS_H)` in `river_animation.py` to generate procedural terrain and a winding river without external files.
+
+## 📈 Star History
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/opencv-map-animations&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/opencv-map-animations&type=date&legend=top-left)
+
+## 💖 Support
+
+Thank you for checking out **opencv-map-animations**! If you found this project helpful, please consider giving it a ⭐ **star**, **forking** it, or **sharing** it with others.
+
+If you'd like to support my work, you can also buy me a coffee via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007) ☕.
 
 ## 📄 License
 
