@@ -140,3 +140,12 @@ If you'd like to support my work, you can also buy me a coffee via [GitHub Spons
 ## 📄 License
 
 This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+
+## ⭐ Star History
+
+<a href="https://star-history.com/#ishandutta2007/opencv-map-animations&Timeline" align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ishandutta2007_opencv-map-animations_growth.svg">
+    <img alt="Star History Chart" src="assets/ishandutta2007_opencv-map-animations_growth.svg">
+  </picture>
+</a>
