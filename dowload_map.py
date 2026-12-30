@@ -4,9 +4,9 @@ import matplotlib.pyplot as plt
 
 # Place these 3 ZIP files in the same folder as this script (downloaded via your browser)
 FILES = {
-    "countries": "ne_10m_admin_0_countries.zip",
-    "rivers": "ne_10m_rivers_lake_centerlines.zip",
-    "lakes": "ne_10m_lakes.zip",
+    "countries": "ne_data/ne_10m_admin_0_countries.zip",
+    "rivers": "ne_data/ne_10m_rivers_lake_centerlines.zip",
+    "lakes": "ne_data/ne_10m_lakes.zip",
 }
 
 missing = [f for f in FILES.values() if not os.path.exists(f)]
@@ -25,7 +25,8 @@ rivers = gpd.read_file(FILES["rivers"])
 lakes = gpd.read_file(FILES["lakes"])
 
 # 2. Select India by political borders
-india = world[world["ADMIN"] == "India"]
+countryname = "India"
+india = world[world["ADMIN"] == countryname]
 
 print("Clipping rivers and lakes to India's political borders...")
 world_clip = india
@@ -64,7 +65,7 @@ def render_layer(filename: str, bg_color: str, land_color: str, border_color: st
 
 # 4. Generate map.png and mask.png
 render_layer(
-    filename="map.png",
+    filename=f"{countryname}_map.png",
     bg_color="#1b3b48",
     land_color="#2e3b32",
     border_color="#4f6356",
@@ -72,7 +73,7 @@ render_layer(
 )
 
 render_layer(
-    filename="mask.png",
+    filename=f"{countryname}_mask.png",
     bg_color="#000000",
     land_color="#000000",
     border_color="#000000",

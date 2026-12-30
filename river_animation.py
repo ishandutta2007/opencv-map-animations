@@ -140,11 +140,12 @@ def main():
 
     print("Building map assets...")
     # base_map, alpha_mask, flow_dist = create_synthetic_map(CANVAS_W, CANVAS_H)
-    base_map = cv2.imread("map.png")
-    print("Read map.png...")
+    countryname = "India"
+    base_map = cv2.imread(f"{countryname}_map.png")
+    print(f"Read {countryname}_map.png...")
 
-    raw_mask = cv2.imread("mask.png", cv2.IMREAD_GRAYSCALE)
-    print("Read mask.png...")
+    raw_mask = cv2.imread(f"{countryname}_mask.png", cv2.IMREAD_GRAYSCALE)
+    print(f"Read {countryname}_mask.png...")
     # Soften edges slightly for smooth water transitions
     mask_blur = cv2.GaussianBlur(raw_mask, (7, 7), 0)
     alpha_mask = (mask_blur / 255.0)[:, :, np.newaxis]
